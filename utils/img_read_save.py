@@ -14,8 +14,22 @@ def image_read_cv2(path, mode='RGB'):
         img = cv2.cvtColor(img_BGR, cv2.COLOR_BGR2YCrCb)
     return img
 
-def img_save(image,imagename,savepath):
+def img_save(image, imagename, savepath):
+    import os
+    import numpy as np
+    from skimage.io import imsave
+
     if not os.path.exists(savepath):
         os.makedirs(savepath)
-    # Gray_pic
-    imsave(os.path.join(savepath, "{}.png".format(imagename)),image)
+
+    image = np.asarray(image)
+
+    if image.dtype != np.uint8:
+        image = image.astype(np.float32)
+
+        if image.max() <= 1.0:
+            image = image * 255.0
+
+        image = np.clip(image, 0, 255).astype(np.uint8)
+
+    imsave(os.path.join(savepath, "{}.png".format(imagename)), image)

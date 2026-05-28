@@ -4,3 +4,6 @@ __pycache__/
 *.pyd
 .ipynb_checkpoints/
 .DS_Store
+
+# Test outputs
+test_result/
