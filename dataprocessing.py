@@ -47,9 +47,8 @@ IR_files = sorted(get_img_file(r"MSRS_train/ir"))
 VIS_files   = sorted(get_img_file(r"MSRS_train/vi"))
 
 assert len(IR_files) == len(VIS_files)
-h5f = h5py.File(os.path.join('.\\data',
-                                 data_name+'_imgsize_'+str(img_size)+"_stride_"+str(stride)+'.h5'), 
-                    'w')
+os.makedirs('./data', exist_ok=True)
+h5f = h5py.File(os.path.join('./data', 'MSRS_train_imgsize_128_stride_200.h5'), 'w')
 h5_ir = h5f.create_group('ir_patchs')
 h5_vis = h5f.create_group('vis_patchs')
 train_num=0
