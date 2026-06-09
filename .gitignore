@@ -11,3 +11,6 @@ test_result/
 # Datasets and generated training data
 MSRS_train/
 data/
+
+# Model checkpoints
+models/*.pth
