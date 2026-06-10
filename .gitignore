@@ -14,3 +14,10 @@ data/
 
 # Model checkpoints
 models/*.pth
+
+# datasets and generated results
+test_img/MSRS/
+test_result/
+*.pth
+*.pt
+*.ckpt
