@@ -21,3 +21,7 @@ test_result/
 *.pth
 *.pt
 *.ckpt
+
+# IVF own generated results
+test_result_IVF_own/
+reproduce_records/*/test_result/
